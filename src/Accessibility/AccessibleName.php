@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bpmore\A11yGate\Accessibility;
 
 use DOMElement;
+use DOMText;
 use Normalizer;
 
 /**
@@ -19,8 +20,8 @@ final class AccessibleName
 {
     /**
      * The control's accessible name, in the rough order the platform resolves it:
-     * aria-labelledby, then aria-label, then the text content (or the alt text of
-     * an image inside it when there is no text), then title.
+     * aria-labelledby, then aria-label, then the exposed text content (or the
+     * alt text of an exposed image inside it when there is no text), then title.
      */
     public static function for(DOMElement $el): string
     {
@@ -44,17 +45,35 @@ final class AccessibleName
             return $ariaLabel;
         }
 
-        $text = trim($el->textContent);
-        if ($text === '') {
-            foreach ($el->getElementsByTagName('img') as $img) {
-                $alt = trim($img->getAttribute('alt'));
-                if ($alt !== '') {
-                    return $alt;
-                }
+        $text = '';
+        $imageAlt = '';
+        foreach (self::exposedDescendants($el) as $node) {
+            if ($node instanceof DOMText) {
+                $text .= $node->data;
+            } elseif ($imageAlt === '' && $node->nodeName === 'img') {
+                $imageAlt = trim($node->getAttribute('alt'));
             }
         }
 
-        return $text !== '' ? $text : trim($el->getAttribute('title'));
+        $text = trim($text);
+        if ($text !== '') {
+            return $text;
+        }
+
+        return $imageAlt !== '' ? $imageAlt : trim($el->getAttribute('title'));
+    }
+
+    /** @return iterable<DOMElement|DOMText> */
+    private static function exposedDescendants(DOMElement $el): iterable
+    {
+        foreach ($el->childNodes as $node) {
+            if ($node instanceof DOMText) {
+                yield $node;
+            } elseif ($node instanceof DOMElement && strtolower(trim($node->getAttribute('aria-hidden'))) !== 'true') {
+                yield $node;
+                yield from self::exposedDescendants($node);
+            }
+        }
     }
 
     /**
