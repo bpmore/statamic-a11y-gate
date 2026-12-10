@@ -30,7 +30,7 @@ use Bpmore\A11yGate\Accessibility\Violation;
  * returns them.
  *
  * A list rather than a count, because a count is a lower bound and the corpus
- * has a half that a lower bound cannot protect. Six cases pin zero findings:
+ * has a half that a lower bound cannot protect. Some cases pin zero findings:
  * they are the ones that catch a rule firing where nothing is wrong. Under the
  * old `>= 24` guard, four of those six could be deleted and every assertion in
  * this file stayed green, because 28 - 4 still clears 24 and a case with no
@@ -42,6 +42,8 @@ use Bpmore\A11yGate\Accessibility\Violation;
 const CORPUS_CASES = [
     'audio-transcript-missing',
     'button-empty',
+    'button-hidden-content',
+    'button-hidden-reference',
     'clean-page',
     'figure-text-missing',
     'footnotes-broken',

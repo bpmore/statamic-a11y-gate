@@ -12,6 +12,19 @@ more than a file that only ever describes the present.
 
 ---
 
+## 2026-12-10: Hidden descendants do not name a control through its contents
+
+The checker counted text and image descriptions inside `aria-hidden="true"`
+subtrees. A button with only a hidden icon passed even though a screen reader
+had no label to announce. The fallback now skips those subtrees. An explicit
+`aria-labelledby` reference can still name a control with hidden text.
+
+Filtering all hidden text before resolving the label was rejected because it
+would drop those explicit labels. The static check reads the ARIA attribute in
+the markup. It does not compute CSS visibility.
+
+---
+
 ## 2026-09-16: The release was installed from Packagist into a fresh site, and two instructions were wrong
 
 The marketplace review's Rule 06 pass (ship an installable, compatible

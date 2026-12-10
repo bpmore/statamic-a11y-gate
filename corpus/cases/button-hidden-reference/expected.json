@@ -1,0 +1,6 @@
+{
+    "name": "button-hidden-reference",
+    "why": "An explicit reference can name a button with hidden text, and visible text and image descriptions still work.",
+    "portability": "portable",
+    "findings": []
+}

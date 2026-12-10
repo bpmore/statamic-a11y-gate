@@ -1,0 +1,22 @@
+{
+    "name": "button-hidden-content",
+    "why": "A hidden icon or its image description cannot name a link or button through its contents.",
+    "portability": "portable",
+    "findings": [
+        {
+            "rule": "button-empty",
+            "severity": "error",
+            "wcag": "WCAG 4.1.2"
+        },
+        {
+            "rule": "button-empty",
+            "severity": "error",
+            "wcag": "WCAG 4.1.2"
+        },
+        {
+            "rule": "link-empty",
+            "severity": "error",
+            "wcag": "WCAG 2.4.4"
+        }
+    ]
+}
